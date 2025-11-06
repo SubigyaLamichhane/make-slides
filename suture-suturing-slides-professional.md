@@ -9,7 +9,10 @@ revealOptions:
   controls: true
   progress: true
   center: true
-  theme: white
+  width: 1200 # force 1:1 canvas
+  height: 800
+  pdfSeparateFragments: false
+  pdfMaxPagesPerSlide: 1
 ---
 
 <style>
@@ -35,31 +38,6 @@ revealOptions:
   page-break-inside: avoid;
 }
 
-/* Print-specific styles */
-@media print {
-  .reveal {
-    background: white !important;
-  }
-  
-  .reveal .slides {
-    background: white !important;
-  }
-  
-  .reveal .slides section {
-    background: white !important;
-    border: 1px solid #ccc;
-    padding: 15px;
-    margin-bottom: 20px;
-    page-break-inside: avoid;
-    max-height: none;
-    overflow: visible;
-  }
-  
-  .reveal section img {
-    max-height: 200px;
-    page-break-inside: avoid;
-  }
-}
 
 .reveal section h1 {
   color: #0f172a;
@@ -200,7 +178,7 @@ revealOptions:
 }
 
 .compact-list li {
-  font-size: 0.75em;
+  font-size: 0.6em;
   margin-bottom: 0.15em;
 }
 
@@ -219,6 +197,72 @@ revealOptions:
 
 .reveal .progress {
   color: #3b82f6;
+}
+
+.silk-suture {
+  background: #e0f2fe;
+  border-left: 4px solid #0891b2;
+  padding: 0.6rem;
+  border-radius: 6px;
+  margin: 0.6rem 0;
+  box-shadow: none;
+  page-break-inside: avoid;
+}
+
+<style>
+/* 1) Base: light clinical theme */
+.reveal, .reveal .slides { background: #fff !important; color: #1e293b; font-family: Inter, Segoe UI, system-ui, Roboto, sans-serif; }
+
+/* 2) Slide card */
+.reveal .slides section {
+  background: #fff !important;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  /* IMPORTANT: avoid print overflow/blank slides */
+  overflow: hidden;            /* was visible; causes print glitches */
+  max-height: none;
+}
+
+/* 3) Type */
+.reveal section h1 { color:#0f172a; font-size:1.5em; font-weight:700; text-align:center; margin-bottom:.3em; }
+.reveal section h2 { color:#1e40af; font-size:1.1em; font-weight:600; text-align:center; margin-bottom:.4em; border-bottom:2px solid #3b82f6; padding-bottom:.15em; }
+.reveal section h3 { color:#1e40af; font-size:.9em; font-weight:600; margin:.6em 0 .35em; }
+.reveal section p, .reveal section li { color:#334155; font-size:.85em; line-height:1.5; }
+
+/* 4) Utilities */
+.badge{display:inline-block;padding:.25rem .6rem;background:#3b82f6;border-radius:16px;color:#fff;font-size:.7em;font-weight:600}
+.professional-highlight{background:#f0f9ff;border-left:4px solid #0ea5e9;padding:.6rem;border-radius:6px;margin:.6rem 0;}
+.clinical-note{background:#fefce8;border-left:4px solid #f59e0b;padding:.6rem;border-radius:6px;margin:.6rem 0;}
+.advantages{background:#f0fdf4;border-left:4px solid #10b981;padding:.6rem;border-radius:6px;margin:.6rem 0;}
+.disadvantages{background:#fef2f2;border-left:4px solid #ef4444;padding:.6rem;border-radius:6px;margin:.6rem 0;}
+.highlight-box{background:#f8fafc;border:1px solid #cbd5e1;padding:.6rem;border-radius:8px;margin:.5rem 0;}
+.text-center{text-align:center;}
+.text-small{font-size:.75em;color:#64748b}
+
+/* 5) Columns (grid can break printing; collapse on print) */
+.two-column, .three-column { display:grid; gap:1rem; }
+.two-column{ grid-template-columns:1fr 1fr; }
+.three-column{ grid-template-columns:1fr 1fr 1fr; }
+
+/* 6) Images */
+.reveal section img { max-width:100%; max-height: 420px; border-radius:8px; display:block; margin:.6rem auto; }
+
+/* 7) Print overrides: make layout linear and avoid engine bugs */
+@page { size: 1200px 1200px; margin: 0; }
+@media print {
+  .reveal, .reveal .slides, .reveal .slides section { background:#fff !important; }
+  .reveal .slides section { 
+    /* DO NOT block pagination for whole slides: can cause blanks */
+    /* break-inside rules only for small boxes, not entire slide */
+    overflow: hidden;
+  }
+  /* Collapse grids to single column to prevent blank pages */
+  .two-column, .three-column { display:block !important; }
+  .two-column > *, .three-column > * { margin-bottom: .6rem; }
+  /* Allow components to stay together */
+  .professional-highlight, .clinical-note, .advantages, .disadvantages, .highlight-box { break-inside: avoid-page; }
 }
 </style>
 
@@ -290,9 +334,8 @@ revealOptions:
 
 ## Armamentarium
 
-<div class="two-column">
-
 <div class="clinical-note">
+
 <ul class="compact-list">
 <li><strong>Needle holder</strong> (for grasping needle)</li>
 <li><strong>Tissue forceps</strong> (for tissue manipulation)</li>
@@ -300,12 +343,15 @@ revealOptions:
 <li><strong>Suture materials</strong> (various types)</li>
 <li><strong>Suture needles</strong> (different configurations)</li>
 </ul>
+
 </div>
 
-<div>
-<img src="images/page_05_img_1.png" alt="Surgical Instruments" style="max-height: 250px;">
-</div>
+---
 
+## Surgical Instruments
+
+<div class="text-center">
+<img src="images/page_05_img_1.png" alt="Surgical Instruments" style="max-height: 300px;">
 </div>
 
 ---
@@ -336,8 +382,12 @@ revealOptions:
 
 </div>
 
+---
+
+## Suture Classification Chart
+
 <div class="text-center">
-<img src="images/page_07_img_1.png" alt="Suture Classification Chart" style="max-height: 200px;">
+<img src="images/page_07_img_1.png" alt="Suture Classification Chart" style=" width: 100%;">
 </div>
 
 ---
@@ -455,7 +505,7 @@ revealOptions:
 
 ## Natural Non-Absorbable: Silk Suture
 
-<div class="advantages">
+<div class="silk-suture">
 
 <ul class="compact-list">
 <li><strong>Most common</strong> natural non-absorbable suture used intra-orally</li>
@@ -500,29 +550,31 @@ revealOptions:
 
 </div>
 
-<div class="two-column">
+---
 
-<div>
-<h3>Advantages</h3>
+## Monofilament: Advantages
+
 <div class="advantages">
+
 <ul class="compact-list">
 <li>Reduced tissue trauma</li>
 <li>Lower infection risk</li>
 <li>Smooth passage through tissue</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Disadvantages</h3>
+---
+
+## Monofilament: Disadvantages
+
 <div class="disadvantages">
+
 <ul class="compact-list">
 <li>Difficult knot tying</li>
 <li>Stiff cut ends cause tongue irritation</li>
 <li><strong>Crush-sensitive:</strong> Can lead to premature suture failure</li>
 </ul>
-</div>
-</div>
 
 </div>
 
@@ -540,30 +592,32 @@ revealOptions:
 
 </div>
 
-<div class="two-column">
+---
 
-<div>
-<h3>Advantages</h3>
+## Multifilament: Advantages
+
 <div class="advantages">
+
 <ul class="compact-list">
 <li>Superior handling and knot security</li>
 <li>Soft cut ends: Non-irritating to tongue</li>
 <li>Greater tensile strength and flexibility</li>
 <li>Easier to tie and manipulate</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Disadvantages</h3>
+---
+
+## Multifilament: Disadvantages
+
 <div class="disadvantages">
+
 <ul class="compact-list">
 <li>Tendency to wick oral fluids along suture</li>
 <li>Higher potential for bacterial harboring</li>
 <li>May cause tissue reaction</li>
 </ul>
-</div>
-</div>
 
 </div>
 
@@ -614,8 +668,12 @@ revealOptions:
 
 </div>
 
+---
+
+## Needle Anatomy
+
 <div class="text-center">
-<img src="images/page_26_img_1.png" alt="Needle Anatomy" style="max-height: 200px;">
+<img src="images/page_26_img_1.png" alt="Needle Anatomy" style="max-height: 400px; width: 100%;">
 </div>
 
 ---
@@ -650,58 +708,67 @@ revealOptions:
 
 </div>
 
+---
+
+## Needle Curvatures
+
 <div class="text-center">
-<img src="images/page_29_img_1.png" alt="Needle Curvatures" style="max-height: 180px;">
+<img src="images/page_29_img_1.png" alt="Needle Curvatures" style="max-height: 400px; width: 100%;">
 </div>
 
 ---
 
-## Needle Tip Design & Applications
+## Round/Tapered Needles
 
-<div class="three-column">
-
-<div>
-<h3>Round/Tapered Needles</h3>
 <div class="clinical-note">
+
 <ul class="compact-list">
 <li><strong>Most commonly used</strong> with less tissue trauma</li>
 <li><strong>Requires more force</strong> during tissue penetration</li>
 <li><strong>Applications:</strong> Soft, non-keratinized tissues (muscle, fascia, neural sheath)</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Reverse Cutting</h3>
+---
+
+## Reverse Cutting Needles
+
 <div class="advantages">
+
 <ul class="compact-list">
 <li><strong>Sharp cutting edge</strong> positioned downward</li>
 <li><strong>Preferred for</strong> delicate tissue suturing</li>
 <li><strong>Reduced tissue damage</strong> compared to conventional cutting</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Conventional Cutting</h3>
+---
+
+## Conventional Cutting Needles
+
 <div class="disadvantages">
+
 <ul class="compact-list">
 <li><strong>Sharp cutting edge</strong> positioned upward</li>
 <li><strong>Caution required:</strong> Tip can easily tear tissue</li>
 <li><strong>Applications:</strong> Thick tissue regions, keratinized mucosa, skin, subcuticular layers</li>
 </ul>
-</div>
-</div>
 
-</div>
-
-<div class="text-center">
-<img src="images/page_31_img_1.png" alt="Needle Tip Types" style="max-height: 150px;">
 </div>
 
 ---
 
-## Fundamental Principles of Suturing
+## Needle Tip Types
+
+<div class="text-center">
+<img src="images/page_31_img_1.png" alt="Needle Tip Types" style="max-height: 400px; width: 100%;">
+</div>
+
+---
+
+## Suturing Principles: Needle Handling
 
 <div class="professional-highlight">
 
@@ -709,9 +776,31 @@ revealOptions:
 <li><strong>Needle grip:</strong> Approximately <strong>1/3 distance</strong> from eye, <strong>2/3 from point</strong></li>
 <li><strong>Entry angle:</strong> Needle should enter tissues <strong>perpendicular</strong> to surface</li>
 <li><strong>Follow needle curve</strong> during tissue passage</li>
+</ul>
+
+</div>
+
+---
+
+## Suturing Principles: Tissue Approach
+
+<div class="professional-highlight">
+
+<ul class="compact-list">
 <li><strong>Equal bite depth</strong> and distance from incision on both sides</li>
 <li><strong>Tissue sequence:</strong> Movable → fixed, thin → thick, deep → superficial</li>
 <li><strong>Tension-free closure:</strong> Undermine tissues when necessary</li>
+</ul>
+
+</div>
+
+---
+
+## Suturing Principles: Knot & Closure
+
+<div class="professional-highlight">
+
+<ul class="compact-list">
 <li><strong>Knot placement:</strong> Never position knots directly on incision line</li>
 <li><strong>Depth principle:</strong> Sutures deeper than distance from incision promotes <strong>eversion</strong></li>
 <li><strong>Approximation goal:</strong> Tie only to approximate tissues, <strong>not to blanch</strong></li>
@@ -763,15 +852,20 @@ revealOptions:
 
 </div>
 
+---
+
+## Simple Interrupted: Technique
+
 <div class="text-center">
-<img src="images/page_38_img_1.png" alt="Simple Interrupted Technique" style="max-height: 200px;">
+<img src="images/page_38_img_1.png" alt="Simple Interrupted Technique" style="max-height: 350px;">
 </div>
 
-<div class="two-column">
+---
 
-<div>
-<h3>Advantages</h3>
+## Simple Interrupted: Advantages
+
 <div class="advantages">
+
 <ul class="compact-list">
 <li>Strong construction suitable for stress areas</li>
 <li>Individual suture placement according to requirements</li>
@@ -779,19 +873,20 @@ revealOptions:
 <li>Controllable degree of tissue eversion</li>
 <li>Selective removal possible for infection/hematoma treatment</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Disadvantages</h3>
+---
+
+## Simple Interrupted: Disadvantages
+
 <div class="disadvantages">
+
 <ul class="compact-list">
 <li>Fails to bring all tissue surfaces in optimal contact</li>
 <li>Less supportive than continuous techniques</li>
 <li>More time-consuming placement</li>
 </ul>
-</div>
-</div>
 
 </div>
 
@@ -820,34 +915,40 @@ revealOptions:
 
 </div>
 
+---
+
+## Continuous Suturing: Technique
+
 <div class="text-center">
-<img src="images/page_41_img_1.png" alt="Continuous Suturing" style="max-height: 180px;">
+<img src="images/page_41_img_1.png" alt="Continuous Suturing" style="max-height: 350px;">
 </div>
 
-<div class="two-column">
+---
 
-<div>
-<h3>Overall Advantages</h3>
+## Continuous Suturing: Advantages
+
 <div class="advantages">
+
 <ul class="compact-list">
 <li>Rapid closure technique</li>
 <li>Even tension distribution</li>
 <li>Suitable for swollen tissue</li>
 <li>Single suture line maintenance</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Overall Disadvantages</h3>
+---
+
+## Continuous Suturing: Disadvantages
+
 <div class="disadvantages">
+
 <ul class="compact-list">
 <li>Single break affects entire closure</li>
 <li>Not suitable for high-tension areas</li>
 <li>Difficult to adjust individual areas</li>
 </ul>
-</div>
-</div>
 
 </div>
 
@@ -862,13 +963,19 @@ revealOptions:
 
 </div>
 
+---
+
+## Horizontal Mattress: Technique
+
 <div class="text-center">
-<img src="images/page_46_img_1.png" alt="Horizontal Mattress Technique" style="max-height: 200px;">
+<img src="images/page_46_img_1.png" alt="Horizontal Mattress Technique" style="max-height: 350px;">
 </div>
 
-<div class="professional-highlight">
+---
 
-**Applications:**
+## Horizontal Mattress: Applications
+
+<div class="professional-highlight">
 
 <ul class="compact-list">
 <li>Intraoral bone grafting procedures</li>
@@ -878,30 +985,32 @@ revealOptions:
 
 </div>
 
-<div class="two-column">
+---
 
-<div>
-<h3>Advantages</h3>
+## Horizontal Mattress: Advantages
+
 <div class="advantages">
+
 <ul class="compact-list">
 <li>Provides broad wound margin contact</li>
 <li>Creates water-tight closure</li>
 <li>Resists muscle pull effectively</li>
 <li>Excellent for high-tension areas</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Disadvantages</h3>
+---
+
+## Horizontal Mattress: Disadvantages
+
 <div class="disadvantages">
+
 <ul class="compact-list">
 <li>Risk of bone necrosis and wound dehiscence if improperly tightened</li>
 <li>Limited blood supply if over-compressed</li>
 <li>More complex technique</li>
 </ul>
-</div>
-</div>
 
 </div>
 
@@ -917,13 +1026,19 @@ revealOptions:
 
 </div>
 
+---
+
+## Vertical Mattress: Technique
+
 <div class="text-center">
-<img src="images/page_48_img_1.png" alt="Vertical Mattress Technique" style="max-height: 200px;">
+<img src="images/page_48_img_1.png" alt="Vertical Mattress Technique" style="max-height: 350px;">
 </div>
 
-<div class="advantages">
+---
 
-**Advantages:**
+## Vertical Mattress: Advantages
+
+<div class="advantages">
 
 <ul class="compact-list">
 <li><strong>Superior tissue adaptation</strong> and maximum approximation</li>
@@ -953,28 +1068,39 @@ revealOptions:
 
 </div>
 
+---
+
+## Figure-of-Eight: Technique
+
 <div class="text-center">
-<img src="images/page_50_img_1.png" alt="Figure-of-Eight Technique" style="max-height: 200px;">
+<img src="images/page_50_img_1.png" alt="Figure-of-Eight Technique" style="max-height: 350px;">
 </div>
 
-<div class="two-column">
+---
 
-<div>
-<h3>Advantages</h3>
+## Figure-of-Eight: Advantages
+
 <div class="advantages">
-Rapid closure technique
-</div>
+
+<ul class="compact-list">
+<li>Rapid closure technique</li>
+<li>Effective for extraction socket closure</li>
+<li>Good tissue approximation</li>
+</ul>
+
 </div>
 
-<div>
-<h3>Disadvantages</h3>
+---
+
+## Figure-of-Eight: Disadvantages
+
 <div class="disadvantages">
+
 <ul class="compact-list">
 <li>Difficult removal process</li>
 <li><strong>Significant suture thread</strong> remains intra-socket</li>
+<li>More complex technique than simple interrupted</li>
 </ul>
-</div>
-</div>
 
 </div>
 
@@ -992,7 +1118,6 @@ Rapid closure technique
 <li><strong>Tissue target:</strong> Subcuticular tough connective tissue layer</li>
 <li><strong>Cosmetic benefit:</strong> Leaves minimal scarring</li>
 <li><strong>End management:</strong> Suture ends emerge at incision ends and are knotted</li>
-<li><strong>Application:</strong> When cosmetic results are desired</li>
 </ul>
 </div>
 </div>
@@ -1033,48 +1158,51 @@ Rapid closure technique
 
 ---
 
-## Clinical Summary & Best Practices
+## Material Selection
 
-<div class="three-column">
-
-<div>
-<h3>Material Selection</h3>
 <div class="clinical-note">
+
 <ul class="compact-list">
 <li>Match suture properties to tissue biology</li>
 <li>Consider healing requirements</li>
 <li>Evaluate patient-specific factors</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Technical Excellence</h3>
+---
+
+## Technical Excellence
+
 <div class="clinical-note">
+
 <ul class="compact-list">
 <li>Master appropriate needle design</li>
 <li>Optimize suturing methods</li>
 <li>Maintain gentle tissue handling</li>
 </ul>
-</div>
+
 </div>
 
-<div>
-<h3>Surgical Success</h3>
+---
+
+## Surgical Success
+
 <div class="clinical-note">
+
 <ul class="compact-list">
 <li>Achieve tension-free closure</li>
 <li>Ensure proper wound edge eversion</li>
 <li>Optimize healing outcomes</li>
 </ul>
-</div>
-</div>
 
 </div>
+
+---
+
+## Key Success Factors
 
 <div class="professional-highlight">
-
-### Key Success Factors:
 
 <ul class="compact-list">
 <li><strong>Surgical competency:</strong> Suturing mastery is fundamental to successful surgical outcomes</li>
@@ -1101,3 +1229,17 @@ Rapid closure technique
 </div>
 </div>
 </div>
+<style>
+@page { size: 1200px 800px; margin: 0; }
+@media print {
+  html, body, .reveal, .reveal .slides, .reveal .slides section {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: #ffffff !important; /* your theme's white */
+    color: #1e293b !important;
+  }
+  /* Grid → block in print to avoid blank pages */
+  .two-column, .three-column { display: block !important; }
+  .two-column > *, .three-column > * { margin-bottom: .6rem !important; }
+}
+</style>
