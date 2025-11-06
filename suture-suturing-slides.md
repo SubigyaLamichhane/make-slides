@@ -6,8 +6,6 @@ revealOptions:
   slideNumber: true
   transition: slide
   backgroundTransition: fade
-  width: 1200
-  height: 900
   controls: true
   progress: true
   center: true
@@ -16,15 +14,19 @@ revealOptions:
 <style>
 .reveal {
   font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
-  background: #f8fafc;
+  background: white !important;
+}
+
+.reveal .slides {
+  background: white !important;
 }
 
 .reveal .slides section {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: white !important;
+  border: 2px solid #e2e8f0;
   border-radius: 8px;
   padding: 30px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  box-shadow: none;
   text-align: left;
 }
 
@@ -70,8 +72,8 @@ revealOptions:
 .badge {
   display: inline-block;
   padding: 0.4rem 1rem;
-  background: #dbeafe;
-  border: 1px solid #60a5fa;
+  background: white;
+  border: 2px solid #60a5fa;
   border-radius: 20px;
   color: #1e40af;
   font-size: 0.9em;
@@ -79,32 +81,32 @@ revealOptions:
 }
 
 .professional-highlight {
-  background: #f0f9ff;
-  border-left: 4px solid #10b981;
+  background: white;
+  border: 2px solid #10b981;
   padding: 1rem;
   border-radius: 6px;
   margin: 1rem 0;
 }
 
 .clinical-note {
-  background: #f0f9ff;
-  border: 1px solid #60a5fa;
+  background: white;
+  border: 2px solid #60a5fa;
   padding: 1rem;
   border-radius: 6px;
   margin: 1rem 0;
 }
 
 .advantages {
-  background: #f0fdf4;
-  border-left: 4px solid #10b981;
+  background: white;
+  border: 2px solid #10b981;
   padding: 1rem;
   border-radius: 6px;
   margin: 1rem 0;
 }
 
 .disadvantages {
-  background: #fffbeb;
-  border-left: 4px solid #f59e0b;
+  background: white;
+  border: 2px solid #f59e0b;
   padding: 1rem;
   border-radius: 6px;
   margin: 1rem 0;
@@ -392,7 +394,7 @@ revealOptions:
 <div>
 <h3>Disadvantages</h3>
 <div class="disadvantages">
-- **Tendency to wick** oral fluids along suture
+- Tendency to wick oral fluids along suture
 - Higher potential for bacterial harboring
 - May cause tissue reaction
 </div>
@@ -540,7 +542,7 @@ revealOptions:
 <div class="advantages">
 - Strong construction suitable for stress areas
 - Individual suture placement according to requirements
-- **Independent function** - loosening of one doesn't affect others
+- Independent function - loosening of one doesn't affect others
 - Controllable degree of tissue eversion
 - Selective removal possible for infection/hematoma treatment
 </div>
@@ -566,17 +568,17 @@ revealOptions:
 <div>
 <h3>Simple Continuous Suture</h3>
 <div class="clinical-note">
-- **Technique:** Beginning similar to interrupted, then continuous perpendicular passage
-- **Applications:** Well-approximated wounds with minimal tension
+- Technique: Beginning similar to interrupted, then continuous perpendicular passage
+- Applications: Well-approximated wounds with minimal tension
 </div>
 </div>
 
 <div>
 <h3>Continuous Locking Suture</h3>
 <div class="clinical-note">
-- **Modified technique:** Suture withdrawn through its own loop
-- **Advantage:** Locking prevents excessive tightening during closure
-- **Applications:** Long edentulous areas, tuberosities/retromolar regions
+- Modified technique: Suture withdrawn through its own loop
+- Advantage: Locking prevents excessive tightening during closure
+- Applications: Long edentulous areas, tuberosities/retromolar regions
 </div>
 </div>
 
@@ -635,8 +637,8 @@ revealOptions:
 <div>
 <h3>Advantages</h3>
 <div class="advantages">
-- Provides **broad wound margin contact**
-- Creates **water-tight closure**
+- Provides broad wound margin contact
+- Creates water-tight closure
 - Resists muscle pull effectively
 - Excellent for high-tension areas
 </div>
@@ -645,8 +647,8 @@ revealOptions:
 <div>
 <h3>Disadvantages</h3>
 <div class="disadvantages">
-- **Risk of bone necrosis** and wound dehiscence if improperly tightened
-- **Limited blood supply** if over-compressed
+- Risk of bone necrosis and wound dehiscence if improperly tightened
+- Limited blood supply if over-compressed
 - More complex technique
 </div>
 </div>
