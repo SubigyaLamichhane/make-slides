@@ -1,0 +1,4 @@
+extract text from PDF using extract_pdf.py script
+instruct ai to create slides in .md format for reveal md from the text file of the extracted text from PDF
+extracted image from the pdf with their page no with the extract_images.py script
+instruct ai to place the images in the slides where appropriate based on the page no references in the text file
