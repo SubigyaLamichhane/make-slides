@@ -15,29 +15,55 @@ revealOptions:
 <style>
 .reveal {
   font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+  background: white !important;
   color: #1e293b;
 }
 
 .reveal .slides {
-  background: transparent !important;
+  background: white !important;
 }
 
 .reveal .slides section {
-  background: rgba(255, 255, 255, 0.95) !important;
+  background: white !important;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  box-shadow: none;
   text-align: left;
-  backdrop-filter: blur(10px);
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
+  page-break-inside: avoid;
+}
+
+/* Print-specific styles */
+@media print {
+  .reveal {
+    background: white !important;
+  }
+  
+  .reveal .slides {
+    background: white !important;
+  }
+  
+  .reveal .slides section {
+    background: white !important;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+    max-height: none;
+    overflow: visible;
+  }
+  
+  .reveal section img {
+    max-height: 200px;
+    page-break-inside: avoid;
+  }
 }
 
 .reveal section h1 {
   color: #0f172a;
-  font-size: 1.8em;
+  font-size: 1.5em;
   font-weight: 700;
   text-align: center;
   margin-bottom: 0.3em;
@@ -46,7 +72,7 @@ revealOptions:
 
 .reveal section h2 {
   color: #1e40af;
-  font-size: 1.4em;
+  font-size: 1.1em;
   font-weight: 600;
   text-align: center;
   margin-bottom: 0.4em;
@@ -56,7 +82,7 @@ revealOptions:
 
 .reveal section h3 {
   color: #1e40af;
-  font-size: 1.1em;
+  font-size: 0.8em;
   font-weight: 600;
   margin-bottom: 0.3em;
 }
@@ -85,57 +111,62 @@ revealOptions:
 .badge {
   display: inline-block;
   padding: 0.25rem 0.6rem;
-  background: linear-gradient(135deg, #3b82f6, #1e40af);
+  background: #3b82f6;
   border-radius: 16px;
   color: white;
   font-size: 0.7em;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  box-shadow: none;
 }
 
 .professional-highlight {
-  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  background: #f0f9ff;
   border-left: 4px solid #0ea5e9;
   padding: 0.6rem;
   border-radius: 6px;
   margin: 0.6rem 0;
-  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
+  box-shadow: none;
+  page-break-inside: avoid;
 }
 
 .clinical-note {
-  background: linear-gradient(135deg, #fefce8, #fef3c7);
+  background: #fefce8;
   border-left: 4px solid #f59e0b;
   padding: 0.6rem;
   border-radius: 6px;
   margin: 0.6rem 0;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.1);
+  box-shadow: none;
+  page-break-inside: avoid;
 }
 
 .advantages {
-  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  background: #f0fdf4;
   border-left: 4px solid #10b981;
   padding: 0.6rem;
   border-radius: 6px;
   margin: 0.6rem 0;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+  box-shadow: none;
+  page-break-inside: avoid;
 }
 
 .disadvantages {
-  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  background: #fef2f2;
   border-left: 4px solid #ef4444;
   padding: 0.6rem;
   border-radius: 6px;
   margin: 0.6rem 0;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.1);
+  box-shadow: none;
+  page-break-inside: avoid;
 }
 
 .reveal section img {
   max-width: 100%;
-  max-height: 250px;
+  max-height: 220px;
   border-radius: 8px;
   margin: 0.6rem auto;
   display: block;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: none;
+  page-break-inside: avoid;
 }
 
 .two-column {
@@ -143,6 +174,7 @@ revealOptions:
   grid-template-columns: 1fr 1fr;
   gap: 1.2rem;
   margin: 0.6rem 0;
+  page-break-inside: avoid;
 }
 
 .three-column {
@@ -150,6 +182,7 @@ revealOptions:
   grid-template-columns: 1fr 1fr 1fr;
   gap: 1rem;
   margin: 0.6rem 0;
+  page-break-inside: avoid;
 }
 
 .text-center {
@@ -163,6 +196,7 @@ revealOptions:
 
 .content-section {
   margin-bottom: 0.8rem;
+  page-break-inside: avoid;
 }
 
 .compact-list li {
@@ -171,11 +205,12 @@ revealOptions:
 }
 
 .highlight-box {
-  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  background: #f8fafc;
   border: 1px solid #cbd5e1;
   padding: 0.6rem;
   border-radius: 8px;
   margin: 0.5rem 0;
+  page-break-inside: avoid;
 }
 
 .reveal .controls {
@@ -204,7 +239,7 @@ revealOptions:
 
 ## Introduction to Sutures
 
-<div class="content-section">
+<div class="highlight-box">
 
 - **"Suture"** = to sew / join tissues
 - A **suture** is a strand used to:
@@ -257,7 +292,7 @@ revealOptions:
 
 <div class="two-column">
 
-<div class="content-section">
+<div class="clinical-note">
 <ul class="compact-list">
 <li><strong>Needle holder</strong> (for grasping needle)</li>
 <li><strong>Tissue forceps</strong> (for tissue manipulation)</li>
@@ -325,7 +360,7 @@ revealOptions:
 
 ## Natural Absorbable — Surgical Gut
 
-<div class="content-section">
+<div class="highlight-box">
 
 <ul class="compact-list">
 <li>Origin: <strong>Serosal surface of sheep intestine</strong> (often called catgut)</li>
@@ -371,7 +406,7 @@ revealOptions:
 
 ## Synthetic Absorbable Sutures
 
-<div class="content-section">
+<div class="professional-highlight">
 
 <ul class="compact-list">
 <li><strong>Long-chain polymers</strong> braided into suture material</li>
@@ -389,7 +424,7 @@ revealOptions:
 
 ## Vicryl Plus - Antibacterial Suture
 
-<div class="professional-highlight">
+<div class="advantages">
 
 <ul class="compact-list">
 <li><strong>Contains triclosan:</strong> broad-spectrum antibacterial agent</li>
@@ -404,7 +439,7 @@ revealOptions:
 
 ## Non-Absorbable Sutures
 
-<div class="content-section">
+<div class="clinical-note">
 
 <ul class="compact-list">
 <li><strong>Do not get resorbed</strong> and require manual removal</li>
@@ -420,7 +455,7 @@ revealOptions:
 
 ## Natural Non-Absorbable: Silk Suture
 
-<div class="content-section">
+<div class="advantages">
 
 <ul class="compact-list">
 <li><strong>Most common</strong> natural non-absorbable suture used intra-orally</li>
@@ -438,7 +473,7 @@ revealOptions:
 
 ## Synthetic Non-Absorbable: Polypropylene
 
-<div class="clinical-note">
+<div class="professional-highlight">
 
 <ul class="compact-list">
 <li><strong>Brand name:</strong> Prolene</li>
@@ -563,7 +598,7 @@ revealOptions:
 
 ## Suture Needle: Anatomy & Classification
 
-<div class="content-section">
+<div class="highlight-box">
 
 **Material:** Stainless steel alloys  
 **Three parts:** **point** (driven into tissue), **body** (grasped by holder), **swage/eye** (joins with suture)
@@ -874,7 +909,7 @@ revealOptions:
 
 ## Vertical Mattress Suture
 
-<div class="content-section">
+<div class="highlight-box">
 
 **Technique:** Similar to horizontal mattress with **varying penetration depth**  
 **Key difference:** Second pass has more superficial penetration depth  
@@ -903,7 +938,7 @@ revealOptions:
 
 ## Figure-of-Eight Suture
 
-<div class="content-section">
+<div class="highlight-box">
 
 **Primary applications:** Extraction socket closure, gingival papilla adaptation around teeth
 
